@@ -50,8 +50,8 @@ and up to 38.5% on Shuttle, while MC dropout did not reliably help.
   Optional: `--ablations` for the ablations, `--extra pendigits shuttle` for the two extra datasets. Quick check
   first: `python -m pytest tests -q` (9 tests, about 1.5 minutes) and `python scripts/run_all.py --quick`
   (5-minute smoke test on synthetic data). Results go to `results/REPORT.md` and the figures and tables to `paper/`.
-- Random seed(s) used: 0–9 for all reported results (10 runs; ablations use 0–4); 100–101 for tuning the baselines.
-- Approximate run time: one 2.5M-round committee run takes 9.3–13.7 minutes on one laptop CPU core, a linear
+- Random seed(s) used: 0-9 for all reported results (10 runs; ablations use 0-4); 100-101 for tuning the baselines.
+- Approximate run time: one 2.5M-round committee run takes 9.3-13.7 minutes on one laptop CPU core, a linear
   baseline about 0.6 minutes. Reproduction + extensions take about 12 core-hours (about 3 hours with 4 workers).
 
 ## 5. Data
@@ -83,7 +83,7 @@ Full tables, recovery times and paired tests: `results/REPORT.md` and Section 6 
 - **H1 not supported:** MC dropout raised NB2's regret by 6.2% and its mean recovery time by 51%; no clear effect on NB3.
 - **H2 partly supported:** EXP3.S lowered NB2's regret by 3.9% (p = 0.020) and shortened NB3's recovery by 29%
   (240k → 170k rounds, p = 0.010). On Pendigits and Shuttle it lowered NB2's regret by 7.8% and 38.5%.
-- All eight committee versions have 36–45% lower regret than LinUCB under drift (p = 0.002 each).
+- All eight committee versions have 36-45% lower regret than LinUCB under drift (p = 0.002 each).
 
 ![Cumulative regret of the NB2 variants and LinUCB under drift](figures/fig_ext_nb2.png)
 
