@@ -94,4 +94,3 @@ ordering in the label-rotation experiment.
 2. Agrawal, S. and Goyal, N. Thompson Sampling for Contextual Bandits with
    Linear Payoffs, 2012.
 3. [UCI Machine Learning Repository: Forest Cover Type](https://archive.ics.uci.edu/dataset/31/covertype).
-4. UCI Forest Cover Dataset
