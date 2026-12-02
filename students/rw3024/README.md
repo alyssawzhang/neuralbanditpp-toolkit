@@ -4,6 +4,7 @@
 **Base paper:** NeuralBandit (Allesiardo, Féraud & Bouneffouf, ICONIP 2014)  
 **Paper:** [`paper.pdf`](paper.pdf), *Uncertainty-Aware Exploration and Shifting-Expert Selection for NeuralBandit under Concept Drift*  
 **Full project repository:** https://github.com/rchelwng/neuralbandit-plus ·
+
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rchelwng/neuralbandit-plus/blob/main/neuralbandit_drift_demo.ipynb)
 
 ## 1. Summary
