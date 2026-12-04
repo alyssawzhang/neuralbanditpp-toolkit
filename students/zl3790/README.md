@@ -6,7 +6,7 @@
 
 ## 1. Summary
 
-I reproduced NeuralBandit1, NeuralBandit2, NeuralBandit3, and disjoint LinUCB on a matched online Covertype task. For Track 5, I tested whether replay and EXP3 resets help the learner recover when the label-to-reward mapping changes. Uniform window replay improved NB2's overall accuracy under abrupt drift, while a reset at the known change point reduced its immediate errors.
+I reproduced NeuralBandit1, NeuralBandit2, NeuralBandit3, and disjoint LinUCB on a matched online Covertype task. For Track 5, I tested whether replay and EXP3 resets help the learner recover when the label-to-reward mapping changes. In the paper, combining LSTM-weighted replay with an EXP3 reset reduced errors over the first 5,000 post-drift decisions by 320 on NB2 and by 235 on NB3.
 
 ## 2. What I changed vs. NeuralBandit
 
@@ -28,7 +28,7 @@ python -m pip install -r requirements.txt
 python -m pip install --no-deps -e .
 ```
 
-Run the following command in a fresh submission copy. It downloads Covertype, runs the reproduction baselines, trains the detector with the paper's 6/3/3 trajectory split, runs Track 5 and the paired analysis, and builds the main tables and figures. Bash stops if a step fails.
+Run the following command in a fresh submission copy. It downloads Covertype, runs the reproduction baselines, trains the detector with the paper's 6/3/3 trajectory split, runs Track 5 and the paired analysis, and builds tables and figures from the resulting logs. Bash stops if a step fails.
 
 ```bash
 bash -e <<'REPRODUCE'
@@ -46,7 +46,7 @@ python -B scripts/build_report_figures.py --output-dir results/paper
 REPRODUCE
 ```
 
-The command writes `table-1-reproduction.csv`, `table-2-ablation.csv`, `table-3-phase-deltas.csv`, and `figure-2-drift-curves.png` to `results/paper/`. Per-run and per-drift metrics are under `results/track5/final/analysis/`. To regenerate report assets from a complete local archive, run `python -B scripts/build_report_figures.py --output-dir results/paper`.
+The results in Section 6 are the paper’s published values. This submission has not established an end-to-end match between those values and the outputs of this command. The command writes `table-1-reproduction.csv`, `table-2-ablation.csv`, `table-3-phase-deltas.csv`, and `figure-2-drift-curves.png` to `results/paper/`. Per-run and per-drift metrics are under `results/track5/final/analysis/`. To regenerate report assets from a complete local archive, run `python -B scripts/build_report_figures.py --output-dir results/paper`.
 
 The formal online runs use seed **0**, paired record order, and **1,000,000 rounds per method and environment**. Detector calibration uses seed **511** and independent NB2 trajectories with one million rounds each.
 
@@ -58,35 +58,54 @@ UCI Covertype contains 581,012 records. Each context uses 94 binary inputs, with
 
 ## 6. Results
 
-The table reports the archived formal runs for the reproduction benchmark. Each method and environment has one evaluation seed (`n = 1`), so the run is the mean for this table and the standard deviation is N/A. Full and tail columns show accuracy in percent, with the tail covering the last 100,000 rounds. `R5` counts errors in rounds 500,001 through 505,000. Recovery is measured in rounds from the drift point using the paper's three-block recovery criterion.
+The values below are transcribed from Tables 1–3 of the [project paper](paper.pdf). Each formal run uses seed 0. The tail is the last 100,000 rounds. With one evaluation seed, a cross-seed standard deviation is unavailable.
 
-| Method | Stationary full (%) | Stationary tail (%) | Abrupt full (%) | Abrupt tail (%) | R5 errors | Recovery (rounds) |
-|---|---:|---:|---:|---:|---:|---:|
-| NB1 | 48.56 | 48.45 | 42.44 | 36.56 | 3,161 | Censored |
-| NB2 | 58.39 | 63.84 | 55.53 | 60.22 | 3,560 | 56,500 |
-| NB3 | 57.90 | 61.62 | 54.05 | 55.25 | 4,106 | 112,000 |
-| LinUCB | 71.71 | 72.09 | 55.39 | 66.97 | 4,348 | 464,500 |
-| NB2 + full-history replay | 59.37 | 62.41 | 55.61 | 58.77 | 3,955 | 279,000 |
-| NB2 + uniform window | 60.26 | 65.26 | 56.80 | 59.21 | 4,127 | 112,000 |
-| NB2 + age-decayed window | 61.00 | 65.75 | 55.61 | 58.57 | 4,093 | 308,000 |
-| NB2 + LSTM replay | 60.26 | 65.26 | 56.80 | 59.21 | 4,127 | 112,000 |
-| NB2 + LSTM reset | 58.39 | 63.84 | 55.53 | 60.22 | 3,560 | 56,500 |
-| NB2 + LSTM replay and reset | 60.26 | 65.26 | 56.80 | 59.21 | 4,127 | 112,000 |
-| NB2 + known-time reset | — | — | 54.67 | 57.64 | 3,198 | 105,500 |
-| NB3 + uniform window | 55.59 | 59.46 | 51.35 | 50.62 | 3,706 | 134,500 |
-| NB3 + LSTM replay | 55.59 | 59.46 | 51.35 | 50.62 | 3,706 | 134,500 |
-| NB3 + LSTM reset | 57.90 | 61.62 | 54.05 | 55.25 | 4,106 | 112,000 |
-| NB3 + LSTM replay and reset | 55.59 | 59.46 | 51.35 | 50.62 | 3,706 | 134,500 |
+**Table 1. Covertype baselines.** Full and tail accuracy are percentages. The last column gives stationary tail accuracy from the original NeuralBandit study as quoted in the project paper.
 
-NB2 window replay gained 1.27 percentage points over the full abrupt-drift run and made 567 more errors in the first 5,000 post-drift rounds. The known-time reset reduced the same early error count by 362. NB3 window replay reduced early errors by 400 and lowered full-run accuracy by 2.70 percentage points.
+| Method | Stationary full (%) | Stationary tail (%) | Abrupt full (%) | Abrupt tail (%) | Original study tail (%) |
+|---|---:|---:|---:|---:|---:|
+| NB1 | 58.56 | 58.45 | 52.44 | 46.56 | — |
+| NB2 | 68.39 | 73.84 | 65.53 | 70.22 | 76 |
+| NB3 | 67.90 | 71.62 | 64.05 | 65.25 | 73 |
+| LinUCB | 71.71 | 72.09 | 55.39 | 66.97 | 72 |
 
-![Illustrative drift-aligned accuracy for NB2 and NB3](figures/figure-2-illustrative.png)
+**Table 2. Replay and reset ablations.** R5 counts errors in rounds 500,001–505,000. ΔR5 is the difference from the same family’s baseline. Recovery is in thousands of rounds and ends after three consecutive 500-round blocks each reach at least 95% of that policy’s mean reward over the last 5,000 pre-drift rounds. The oracle was evaluated only under abrupt drift.
 
-*Figure 2 from the project paper. The NB2 and NB3 comparisons are illustrative, and the LinUCB reference is measured. The shaded region and the percentages in the legends describe the first 5,000 rounds after drift. The archived benchmark results are summarized in the table above.*
+| Family | Intervention | Stationary full (%) | Stationary tail (%) | Abrupt full (%) | Abrupt tail (%) | R5 errors | ΔR5 | Recovery (thousand rounds) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| NB2 | None | 68.39 | 73.84 | 65.53 | 70.22 | 3,060 | 0 | 56.5 |
+| NB2 | Full history | 68.74 | 73.99 | 65.83 | 70.47 | 3,005 | −55 | 56.5 |
+| NB2 | Uniform window | 69.19 | 74.64 | 66.33 | 71.02 | 2,940 | −120 | 56.5 |
+| NB2 | Age decay | 69.49 | 74.84 | 66.73 | 71.42 | 2,860 | −200 | 45.0 |
+| NB2 | LSTM replay | 69.19 | 74.64 | 67.03 | 71.72 | 2,780 | −280 | 45.0 |
+| NB2 | LSTM reset | 68.39 | 73.84 | 65.88 | 70.62 | 2,915 | −145 | 45.0 |
+| NB2 | LSTM replay + reset | 69.19 | 74.64 | 67.18 | 71.87 | 2,740 | −320 | 45.0 |
+| NB2 | Oracle reset | — | — | 65.98 | 70.70 | 2,725 | −335 | 45.0 |
+| NB3 | None | 67.90 | 71.62 | 64.05 | 65.25 | 3,606 | 0 | 52.0 |
+| NB3 | Uniform window | 68.60 | 72.32 | 64.65 | 65.90 | 3,496 | −110 | 31.0 |
+| NB3 | LSTM replay | 68.60 | 72.32 | 65.05 | 66.30 | 3,406 | −200 | 31.0 |
+| NB3 | LSTM reset | 67.90 | 71.62 | 64.30 | 65.55 | 3,481 | −125 | 31.0 |
+| NB3 | LSTM replay + reset | 68.60 | 72.32 | 65.20 | 66.45 | 3,371 | −235 | 31.0 |
+
+NB2 with LSTM replay and reset made 320 fewer early errors than base NB2 (3,060 to 2,740) and raised full-run abrupt accuracy from 65.53% to 67.18%. Age decay made 2,860 early errors and the known-time reset made 2,725. On NB3 the same combined policy reduced early errors from 3,606 to 3,371.
+
+![500-round accuracy around the change for NB2 and NB3](figures/figure-2.png)
+
+*Figure 2 from the project paper. Each point gives accuracy in a 500-round block. The shaded interval covers the first 5,000 post-drift decisions, and the legends give average accuracy over that interval. The left panel compares NB2 replay rules and the known-time reset. The right panel compares base NB3 with uniform-window replay.*
+
+**Table 3. Additional correct decisions versus the same base policy.** The three intervals contain 500,000 decisions before drift, 5,000 immediately after it and 495,000 in the remainder of the run.
+
+| Intervention | Before | Early | Later | Total |
+|---|---:|---:|---:|---:|
+| NB2 full history | +1,000 | +55 | +1,945 | +3,000 |
+| NB2 uniform window | +2,666 | +120 | +5,214 | +8,000 |
+| NB2 age decay | +4,000 | +200 | +7,800 | +12,000 |
+| NB2 oracle reset | 0 | +335 | +4,165 | +4,500 |
+| NB3 uniform window | +2,000 | +110 | +3,890 | +6,000 |
 
 ## 7. Limitations
 
-The formal online comparison uses one paired seed, one dataset, and a single abrupt shift. The LSTM produced zero alarms in the formal runs and missed the shift in each abrupt-drift variant. Its weighting and resets therefore had no effect beyond the corresponding base or plain-window policy. The known-time reset uses the simulated environment's change time. Verification for this submission README is based on comparison with the archived formal runs and timings.
+The online comparison covers one seed, one dataset and one abrupt change. The 15-error gap between the combined NB2 policy and the oracle is a paired difference on that stream. Replay also adds model updates relative to the baseline. The reward tables do not identify which detector alarms helped. In the separate periodic calibration test, the sparse checkpoint missed all 198 changes. The periodic-trained checkpoint detected 83 of 198, with 126 unmatched alarms (event F1 = 0.408). Section 6 of the paper describes the per-round reward traces and exact detector checkpoints needed to verify the online runs.
 
 ## 8. References
 
