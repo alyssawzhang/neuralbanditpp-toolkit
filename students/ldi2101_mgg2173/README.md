@@ -53,7 +53,13 @@ Dependencies are listed in `requirements.txt`. The environment can be configured
 
 **Option 1: Conda + Makefile (recommended)**
 
-From the project root, run:
+From the root of the course repository, navigate to this project directory:
+
+```bash
+cd students/ldi2101_mgg2173
+```
+
+Then install the environment:
 
 ```bash
 make install
@@ -75,7 +81,13 @@ conda activate neuralbandit-drift
 
 **Option 2: Python venv (without Conda)**
 
-Run the following commands from the project root.
+First, from the root of the course repository, navigate to this project directory:
+
+```bash
+cd students/ldi2101_mgg2173
+```
+
+Then run the following commands.
 
 1. Create the environment:
 
@@ -120,7 +132,13 @@ Run the following commands from the project root.
 
 ### Run
 
-To reproduce the full experimental workflow from the project root, use:
+From the root of the course repository, navigate to this project directory:
+
+```bash
+cd students/ldi2101_mgg2173
+```
+
+Then reproduce the full experimental workflow:
 
 ```bash
 make run
@@ -222,7 +240,7 @@ Two scenarios are evaluated:
 
 ## 6. Results
 
-The table below summarizes the performance of the original NeuralBandit algorithms, the proposed modifications, and the baseline methods under stationary and non-stationary environments. Results are reported as mean accuracy with standard deviation across 10 independent runs.
+The table below summarizes the performance of the original NeuralBandit algorithms, the proposed modifications, and the baseline methods under stationary and non-stationary environments. Results are reported as mean ± standard deviation across 10 independent runs.
 
 | Algorithm | Stationary Accuracy | Non-stationary Average Reward |
 |---|---:|---:|
@@ -251,7 +269,7 @@ The adaptive learning-rate mechanism has its largest impact on NeuralBandit1, in
 
 - **Stationary accuracy:** Average accuracy over the last 100,000 interactions in the stationary setting.
 - **Non-stationary average reward:** Average reward over the complete non-stationary interaction sequence.
-- **Cumulative regret:** Difference between the cumulative reward of an algorithm and the reference reward based on a 93% offline-classifier accuracy. This is a reference-based measure, not oracle regret.
+- **Cumulative regret:** Difference between the reference cumulative reward, based on a 93% offline-classifier accuracy, and the algorithm's cumulative reward. This is a reference-based measure, not oracle regret.
 - **Recovery time:** Number of interactions required for an algorithm's performance to recover after a drift event.
 
 The project's experimental results and final algorithm comparisons are generated through Notebook 12. Intermediate experiment outputs are stored in the `results/` directory.
@@ -275,18 +293,21 @@ The project's experimental results and final algorithm comparisons are generated
 ## Project structure
 
 ```text
-neuralbandit-drift-adaptive/
+ldi2101_mgg2173/
 │
 ├── data/               # Datasets (created by Notebook 01)
+├── figures/            # Figures used in the README and project
 ├── notebooks/          # Experiments and analysis
 ├── results/            # Results and metrics
 ├── src/                # Algorithms and environment implementations
 │
+├── .gitignore
 ├── Makefile
+├── Paper.pdf
 ├── pyproject.toml
+├── README.md
 ├── requirements.txt
-├── run_pipeline.sh
-└── README.md
+└── run_pipeline.sh
 ```
 
 ## Environment and configuration files
