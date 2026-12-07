@@ -50,7 +50,7 @@ By incorporating uncertainty into action selection, the proposed extension is de
 
 **Run:**
 
-Execute the project notebooks in sequential order using Jupyter Notebook or Google Colab. The final notebook generates the main experimental comparisons, ablation results, and evaluation plots.
+Execute the project notebooks in sequential order using Jupyter Notebook or Google Colab:
 
 1. `01_neuralbandit_reproduction.ipynb`
 2. `02_mc_dropout_extension.ipynb`
