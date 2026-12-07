@@ -1,0 +1,2 @@
+model,mean_accuracy,std_accuracy,mean_regret,std_regret,mean_last_1000
+Majority-Class Baseline,0.48550000000000004,0.002685144316419503,5145.0,26.851443164195103,0.4836666666666667
