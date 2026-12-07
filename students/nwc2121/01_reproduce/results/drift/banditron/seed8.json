@@ -1,0 +1,14 @@
+{
+  "name": "banditron",
+  "params": {
+    "gamma": 0.05
+  },
+  "setting": "drift",
+  "seed": 8,
+  "horizon": 2500000,
+  "drift_every": 500000,
+  "snapshot_every": 50000,
+  "seconds": 85.3,
+  "accuracy": 0.568158,
+  "machine": "iMac.lan arm64 3.12.6"
+}

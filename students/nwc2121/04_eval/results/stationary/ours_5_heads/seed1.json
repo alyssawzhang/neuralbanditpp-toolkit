@@ -1,0 +1,10 @@
+{
+  "name": "ours_5_heads",
+  "setting": "stationary",
+  "seed": 1,
+  "horizon": 50000,
+  "drift_every": null,
+  "device": "mps",
+  "seconds": 2162.6,
+  "accuracy": 0.86182
+}

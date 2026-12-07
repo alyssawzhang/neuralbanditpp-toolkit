@@ -1,0 +1,10 @@
+{
+  "name": "ours",
+  "setting": "drift",
+  "seed": 0,
+  "horizon": 50000,
+  "drift_every": 12500,
+  "device": "mps",
+  "seconds": 949.2,
+  "accuracy": 0.39434
+}
