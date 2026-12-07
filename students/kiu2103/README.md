@@ -27,11 +27,11 @@ I reproduced the Neural Networks Committee (NeuralBandit1, 2 and 3) and the pape
 
 | File | Role |
 |---|---|
-| `models/mc_dropout_mlp.py` | networks with dropout; returns mean, std and all 10 passes; squared-error or cross-entropy loss |
-| `exploration/uncertainty.py` | turns the dropout passes into action probabilities (Thompson, or adaptive ε-greedy for the ablation) |
-| `algorithms/mc_dropout_bandit.py` | the new bandit; `VARIANTS` holds every version and ablation by name |
+| `mycode/models/mc_dropout_mlp.py` | networks with dropout; returns mean, std and all 10 passes; squared-error or cross-entropy loss |
+| `mycode/exploration/uncertainty.py` | turns the dropout passes into action probabilities (Thompson, or adaptive ε-greedy for the ablation) |
+| `mycode/algorithms/mc_dropout_bandit.py` | the new bandit; `VARIANTS` holds every version and ablation by name |
 
-Shared with the reproduction: `main.py` (run / cost / report), `evaluation/` (metrics, statistics, figures), `data/covertype.py`, `nonstationary/stream.py`. More detail is in `IMPROVEMENT.md`.
+All code is in `mycode/`. Shared with the reproduction: `main.py` (run / cost / report), `evaluation/` (metrics, statistics, figures), `data/covertype.py`, `nonstationary/stream.py`. More detail is in `mycode/IMPROVEMENT.md`; the reproduction (faithfulness choices, PASS/FAIL checks, file-by-file explanation) is described in `mycode/README.md`.
 
 ## 3. Why I expected it to help
 
@@ -44,9 +44,13 @@ Keeping dropout on at prediction time approximates sampling from a Bayesian post
 ## 4. Setup and how to run my code
 
 - Dependencies: see `requirements.txt`
-- Install:
+- Install (from this folder):
   ```bash
   pip install -r requirements.txt
+  ```
+- All commands below are run from inside `mycode/`:
+  ```bash
+  cd mycode
   ```
 - Quick code check on synthetic data (about 2 minutes; the numbers are meaningless):
   ```bash
@@ -61,8 +65,8 @@ Keeping dropout on at prediction time approximates sampling from a Bayesian post
   python main.py cost --out results/capped --algos MCDropoutTS-Tuned MCDropoutTS-Tuned-BCE Abl-BCE-FixedGamma Abl-BCE-NoDropout
   python main.py report --results results/capped results/reproduction --baseline MCDropoutTS-Tuned-BCE
   ```
-  `python main.py report` rebuilds every table, figure and PASS/FAIL check from the saved per-round rewards without rerunning. The commands for the comparison methods are in `IMPROVEMENT.md`. `python main.py run --help` lists every option. `probes/run_probe.py` reproduces the short tuning probes, with the exact commands in `probes/README.md`.
-- Data: without `--data`, Covertype is downloaded from UCI with `ucimlrepo` and cached in `data/`. `--data path/to/covtype.data.gz` uses a local copy.
+  `python main.py report` rebuilds every table, figure and PASS/FAIL check from the saved per-round rewards without rerunning. The commands for the comparison methods are in `mycode/README.md` (section 1). `python main.py run --help` lists every option. `probes/run_probe.py` reproduces the short tuning probes, with the exact commands in `mycode/probes/README.md`.
+- Data: without `--data`, Covertype is downloaded from UCI with `ucimlrepo` and cached in `mycode/data/`. `--data path/to/covtype.data.gz` uses a local copy.
 - Random seeds: **0–9** for every reported run (run *i* of every method uses the same seed and starting row, so runs are paired). Seeds **10–13** were used only for tuning.
 
 ## 5. Data
@@ -78,7 +82,7 @@ Keeping dropout on at prediction time approximates sampling from a Bayesian post
 
 ## 6. Results
 
-10 runs × 2.5M rounds per method, paired by seed (`results/capped/`). Regret is in thousands, ± is a **95% confidence interval** over 10 runs, and lower regret is better. Acc. = accuracy over the last 100k rounds. Recovery = rounds (thousands) after each drift until the 10k-round moving accuracy is back to 95% of its pre-drift level.
+10 runs × 2.5M rounds per method, paired by seed (`mycode/results/capped/`). Regret is in thousands, ± is a **95% confidence interval** over 10 runs, and lower regret is better. Acc. = accuracy over the last 100k rounds. Recovery = rounds (thousands) after each drift until the 10k-round moving accuracy is back to 95% of its pre-drift level.
 
 | Method | Stationary regret | Acc. | Drifting regret | Acc. | Recovery after drifts 1–4 |
 |---|---|---|---|---|---|
@@ -119,7 +123,7 @@ Keeping dropout on at prediction time approximates sampling from a Bayesian post
 
 | Stationary | Drifting |
 |---|---|
-| ![Stationary cumulative regret](results/capped/figures/stationary_cumulative_regret.png) | ![Drifting cumulative regret](results/capped/figures/nonstationary_cumulative_regret.png) |
+| ![Stationary cumulative regret](mycode/results/capped/figures/stationary_cumulative_regret.png) | ![Drifting cumulative regret](mycode/results/capped/figures/nonstationary_cumulative_regret.png) |
 
 Cumulative regret (vs. the 93% reference) on stationary (left) and drifting (right) data, mean ± 1 std over 10 runs. Under drift, the single-network methods stay below the repaired committee and recover quickly after each class rotation, while LinUCB never recovers from the first drift.
 
@@ -128,7 +132,7 @@ Cumulative regret (vs. the 93% reference) on stationary (left) and drifting (rig
 - **One dataset and one kind of drift.** The label rotation leaves the contexts unchanged, so input-based uncertainty cannot detect it. Untested: drift that changes the contexts, many actions, and sparse rewards, where exploration is a larger share of regret.
 - **The final method is worse than the repaired committee on stationary data** (423k vs. 367k).
 - **The loss switch was not fully blind.** Tuning used separate seeds (10–13), but the switch to cross-entropy followed a collapse seen on reporting seeds 0–2. Seeds 3–9 of the final comparison are fresh.
-- **Early design probes are not reproducible.** They were run on an earlier version of the code. With the released code, Thompson sampling and fixed γ recover alike after drifts (`probes/README.md`).
+- **Early design probes are not reproducible.** They were run on an earlier version of the code. With the released code, Thompson sampling and fixed γ recover alike after drifts (`mycode/probes/README.md`).
 - **Some comparisons have only 3 runs.** This applies to the first MCDropoutTS version and its first ablations, and to the faithful and capped-only NeuralBandit3. With 3 runs, several comparisons had p-values between 0.02 and 0.05; 10 runs were needed for firm conclusions.
 - **Baseline settings are my choice.** The paper gives no α for LinUCB, v for CTS or γ for Banditron, so I used 0.2, 0.1 and 0.005. CTS under drift comes out 18% better than in the paper.
 - **The Figure 1 values were read off the published plot by eye,** hence the 15% tolerance in the reproduction checks.
