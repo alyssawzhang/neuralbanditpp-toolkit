@@ -38,9 +38,11 @@ By incorporating uncertainty into action selection, the proposed extension is de
 
 ## 4. Setup and how to run my code
 
-**Environment:** Python and PyTorch, developed and tested in Google Colab.
+**Environment:** Developed and tested in Google Colab using a CPU runtime.
 
-**Dependencies:** See `requirements.txt`.
+- **Python version:** 3.13.18
+- **PyTorch version:** 2.14.1+cpu
+- **Dependencies:** See `requirements.txt`.
 
 **Install:**
 
@@ -48,7 +50,7 @@ By incorporating uncertainty into action selection, the proposed extension is de
 
 **Run:**
 
-Execute the following notebooks in order using Jupyter Notebook or Google Colab:
+Execute the project notebooks in sequential order using Jupyter Notebook or Google Colab. The final notebook generates the main experimental comparisons, ablation results, and evaluation plots.
 
 1. `01_neuralbandit_reproduction.ipynb`
 2. `02_mc_dropout_extension.ipynb`
