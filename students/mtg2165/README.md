@@ -156,4 +156,4 @@ Future work could investigate adaptive uncertainty weighting, alternative uncert
 
 4. PyTorch Documentation. https://pytorch.org/docs/stable/index.html
 
-5. Project repository: `uncertainty-aware-neuralbandit`.
+5. Project repository: [uncertainty-aware-neuralbandit](https://github.com/madisongambon-cu/uncertainty-aware-neuralbandit/tree/main).
