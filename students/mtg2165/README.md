@@ -7,7 +7,7 @@
 
 ## 1. Summary
 
-This project extends the original NeuralBandit algorithm by incorporating Monte Carlo (MC) Dropout to estimate predictive uncertainty and guide exploration. Rather than relying exclusively on predicted rewards and randomized exploration, the proposed method incorporates uncertainty into action selection. The extension is evaluated under both stationary and non-stationary environments to determine whether uncertainty-aware exploration improves learning performance, stability, and adaptation.
+This project extends the original NeuralBandit algorithm by using Monte Carlo (MC) Dropout to estimate how uncertain the model is about its reward predictions. These uncertainty estimates guide exploration by encouraging the algorithm to consider actions it knows less about. The extension is evaluated in both stationary and non-stationary environments to determine whether uncertainty-aware exploration improves performance, stability, and adaptation.
 
 ## 2. What I changed vs. NeuralBandit
 
