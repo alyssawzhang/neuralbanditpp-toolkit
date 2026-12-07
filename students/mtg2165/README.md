@@ -122,13 +122,13 @@ The uncertainty-aware extension did not demonstrate a clear adaptation advantage
 
 ### Cumulative regret
 
-![Multi-seed cumulative regret](results/multiseed_cumulative_regret.png)
+![Multi-seed cumulative regret](multiseed_cumulative_regret.png)
 
 The cumulative regret curves compare the learning performance of the original NeuralBandit and the proposed extension over 10,000 rounds. The results indicate that incorporating predictive uncertainty produces comparable performance but does not consistently reduce cumulative regret.
 
 ### Uncertainty strength ablation
 
-![Uncertainty strength ablation](results/uncertainty_strength_ablation.png)
+![Uncertainty strength ablation](uncertainty_strength_ablation.png)
 
 The ablation study shows that increasing the uncertainty bonus does not necessarily improve performance. Larger values of α resulted in lower average rewards in the single-seed ablation, suggesting that excessive uncertainty-driven exploration may interfere with exploitation.
 
