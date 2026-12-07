@@ -118,6 +118,8 @@ The uncertainty-aware extension achieved comparable average reward to the origin
 | MC Dropout (α = 0) | Average reward | 39.54% ± 1.64% |
 | MC Dropout (α = 1) | Average reward | 39.37% ± 1.50% |
 
+![Non-stationary adaptation](nonstationary_adaptation.png)
+
 The uncertainty-aware extension did not demonstrate a clear adaptation advantage following the abrupt change in the reward structure.
 
 ### Cumulative regret
