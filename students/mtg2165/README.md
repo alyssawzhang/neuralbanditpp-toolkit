@@ -112,7 +112,7 @@ The uncertainty-aware extension achieved comparable average reward to the origin
 
 ### Non-stationary environment
 
-| Method | Overall accuracy | Mean ± std over seeds |
+| Method | Metric | Mean ± std over seeds |
 |---|---:|---:|
 | NeuralBandit1 (baseline) | Average reward | 39.69% ± 1.60% |
 | MC Dropout (α = 0) | Average reward | 39.54% ± 1.64% |
