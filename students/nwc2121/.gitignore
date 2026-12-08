@@ -1,0 +1,34 @@
+# python
+__pycache__/
+.pytest_cache/
+.venv/
+
+# downloaded data (the scripts download it again)
+data/
+
+# the step 1 runs are ~190 MB (2.5M rounds each), so only their summary is kept;
+# run 01_reproduce/run.py to make them again
+01_reproduce/results/**/*.npz
+
+# quick test runs
+01_reproduce/results_quick/
+04_eval/results_quick/
+images/*_quick.*
+
+# the original paper's PDF (we cite it instead of sharing it)
+references/
+
+.DS_Store
+.vscode/
+
+# personal working files, not part of the submission
+specs.txt
+PROGRESS.md
+paper_outline/
+
+# local copies, not part of the submission
+overleaf/
+overleaf.zip
+
+# backup of the files removed when the repo was cleaned up to match the paper
+removed_backup_*.tar.gz

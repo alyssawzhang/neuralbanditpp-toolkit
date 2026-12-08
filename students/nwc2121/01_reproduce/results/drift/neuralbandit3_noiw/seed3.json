@@ -1,0 +1,30 @@
+{
+  "name": "neuralbandit3_noiw",
+  "params": {
+    "class": "neuralbandit3",
+    "gamma": 0.005,
+    "gamma_model": 0.1,
+    "hidden_grid": [
+      1,
+      5,
+      25,
+      50,
+      100
+    ],
+    "lr_grid": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "exp3_update": "all",
+    "importance_weighting": false
+  },
+  "setting": "drift",
+  "seed": 3,
+  "horizon": 2500000,
+  "drift_every": 500000,
+  "snapshot_every": 50000,
+  "seconds": 788.3,
+  "accuracy": 0.7230768,
+  "machine": "iMac.lan arm64 3.12.6"
+}

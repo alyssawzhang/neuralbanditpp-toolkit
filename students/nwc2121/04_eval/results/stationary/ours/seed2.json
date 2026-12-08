@@ -1,0 +1,10 @@
+{
+  "name": "ours",
+  "setting": "stationary",
+  "seed": 2,
+  "horizon": 50000,
+  "drift_every": null,
+  "device": "mps",
+  "seconds": 1821.3,
+  "accuracy": 0.8532
+}

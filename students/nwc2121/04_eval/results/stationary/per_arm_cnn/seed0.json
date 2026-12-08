@@ -1,0 +1,10 @@
+{
+  "name": "per_arm_cnn",
+  "setting": "stationary",
+  "seed": 0,
+  "horizon": 50000,
+  "drift_every": null,
+  "device": "mps",
+  "seconds": 950.4,
+  "accuracy": 0.7884
+}

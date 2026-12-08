@@ -1,0 +1,12 @@
+{
+  "name": "random",
+  "params": {},
+  "setting": "stationary",
+  "seed": 1,
+  "horizon": 2500000,
+  "drift_every": 500000,
+  "snapshot_every": 50000,
+  "seconds": 8.1,
+  "accuracy": 0.1427968,
+  "machine": "iMac.lan arm64 3.12.6"
+}

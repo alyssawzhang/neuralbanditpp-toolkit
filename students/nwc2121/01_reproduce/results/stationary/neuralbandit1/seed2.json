@@ -1,0 +1,16 @@
+{
+  "name": "neuralbandit1",
+  "params": {
+    "gamma": 0.005,
+    "hidden": 100,
+    "lr": 1.0
+  },
+  "setting": "stationary",
+  "seed": 2,
+  "horizon": 2500000,
+  "drift_every": 500000,
+  "snapshot_every": 50000,
+  "seconds": 238.7,
+  "accuracy": 0.0626416,
+  "machine": "iMac.lan arm64 3.12.6"
+}

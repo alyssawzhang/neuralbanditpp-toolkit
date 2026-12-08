@@ -1,0 +1,29 @@
+{
+  "name": "neuralbandit2_noiw",
+  "params": {
+    "class": "neuralbandit2",
+    "gamma": 0.005,
+    "gamma_model": 0.1,
+    "hidden_grid": [
+      1,
+      5,
+      25,
+      50,
+      100
+    ],
+    "lr_grid": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "importance_weighting": false
+  },
+  "setting": "stationary",
+  "seed": 9,
+  "horizon": 2500000,
+  "drift_every": 500000,
+  "snapshot_every": 50000,
+  "seconds": 748.9,
+  "accuracy": 0.7872812,
+  "machine": "iMac.lan arm64 3.12.6"
+}

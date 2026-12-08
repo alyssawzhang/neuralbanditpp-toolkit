@@ -1,0 +1,4 @@
+model,overall_accuracy,pre_shift_accuracy,post_shift_accuracy,first_1000_post_shift,last_1000_accuracy,std_overall_accuracy
+MC Dropout (alpha=0),0.39536667,0.3702,0.42053333,0.298,0.46800002,0.016438466
+MC Dropout (alpha=1),0.39366665,0.36993334,0.4174,0.29966667,0.46833333,0.015024766
+NeuralBandit1,0.39690003,0.37706664,0.41673335,0.30166665,0.46800002,0.016014988
