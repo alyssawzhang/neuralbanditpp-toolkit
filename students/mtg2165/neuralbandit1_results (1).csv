@@ -1,0 +1,2 @@
+experiment,rounds,total_reward,average_accuracy,cumulative_regret,last_1000_accuracy
+Initial NeuralBandit1,10000,4385.0,0.4385,5615.0,0.464
