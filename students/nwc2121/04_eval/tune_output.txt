@@ -1,0 +1,13 @@
+neuralbandit1  seed 100  NB1_LR = 0.01   average reward 53.8%
+neuralbandit1  seed 100  NB1_LR = 0.1    average reward 63.8%
+neuralbandit1  seed 100  NB1_LR = 1.0    average reward 19.7%
+ours           seed 100  PRIOR_SCALE = 0.0    average reward 70.0%
+ours           seed 100  PRIOR_SCALE = 1.0    average reward 68.2%
+ours           seed 100  PRIOR_SCALE = 2.0    average reward 67.5%
+ours           seed 100  PRIOR_SCALE = 3.0    average reward 66.9%
+ours           seed 100  PRIOR_SCALE = 4.0    average reward 68.5%
+ours           seed 101  PRIOR_SCALE = 0.0    average reward 70.6%
+ours           seed 101  PRIOR_SCALE = 1.0    average reward 71.0%
+ours           seed 101  PRIOR_SCALE = 2.0    average reward 60.6%
+ours           seed 101  PRIOR_SCALE = 3.0    average reward 74.8%
+ours           seed 101  PRIOR_SCALE = 4.0    average reward 66.3%

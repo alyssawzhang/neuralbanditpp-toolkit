@@ -1,0 +1,10 @@
+{
+  "name": "supervised",
+  "setting": "stationary",
+  "seed": 0,
+  "horizon": 50000,
+  "drift_every": null,
+  "device": "mps",
+  "seconds": 695.8,
+  "accuracy": 0.89368
+}

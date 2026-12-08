@@ -1,0 +1,14 @@
+{
+  "name": "linucb",
+  "params": {
+    "alpha": 1.0
+  },
+  "setting": "drift",
+  "seed": 2,
+  "horizon": 2500000,
+  "drift_every": 500000,
+  "snapshot_every": 50000,
+  "seconds": 250.7,
+  "accuracy": 0.4598028,
+  "machine": "iMac.lan arm64 3.12.6"
+}

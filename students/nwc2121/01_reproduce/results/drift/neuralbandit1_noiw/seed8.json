@@ -1,0 +1,18 @@
+{
+  "name": "neuralbandit1_noiw",
+  "params": {
+    "class": "neuralbandit1",
+    "gamma": 0.005,
+    "hidden": 100,
+    "lr": 1.0,
+    "importance_weighting": false
+  },
+  "setting": "drift",
+  "seed": 8,
+  "horizon": 2500000,
+  "drift_every": 500000,
+  "snapshot_every": 50000,
+  "seconds": 189.4,
+  "accuracy": 0.6060112,
+  "machine": "iMac.lan arm64 3.12.6"
+}

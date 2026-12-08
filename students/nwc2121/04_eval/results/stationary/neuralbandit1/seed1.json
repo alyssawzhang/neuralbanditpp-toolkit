@@ -1,0 +1,10 @@
+{
+  "name": "neuralbandit1",
+  "setting": "stationary",
+  "seed": 1,
+  "horizon": 50000,
+  "drift_every": null,
+  "device": "cpu",
+  "seconds": 88.0,
+  "accuracy": 0.78946
+}

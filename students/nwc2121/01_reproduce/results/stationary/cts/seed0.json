@@ -1,0 +1,14 @@
+{
+  "name": "cts",
+  "params": {
+    "v": 0.1
+  },
+  "setting": "stationary",
+  "seed": 0,
+  "horizon": 2500000,
+  "drift_every": 500000,
+  "snapshot_every": 50000,
+  "seconds": 323.6,
+  "accuracy": 0.71765,
+  "machine": "iMac.lan arm64 3.12.6"
+}

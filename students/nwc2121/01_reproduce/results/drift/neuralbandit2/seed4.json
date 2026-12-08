@@ -1,0 +1,27 @@
+{
+  "name": "neuralbandit2",
+  "params": {
+    "gamma": 0.005,
+    "gamma_model": 0.1,
+    "hidden_grid": [
+      1,
+      5,
+      25,
+      50,
+      100
+    ],
+    "lr_grid": [
+      0.01,
+      0.1,
+      1.0
+    ]
+  },
+  "setting": "drift",
+  "seed": 4,
+  "horizon": 2500000,
+  "drift_every": 500000,
+  "snapshot_every": 50000,
+  "seconds": 559.6,
+  "accuracy": 0.621984,
+  "machine": "iMac.lan arm64 3.12.6"
+}
